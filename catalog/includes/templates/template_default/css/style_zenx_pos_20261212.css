@@ -240,3 +240,10 @@
   align-self:stretch;
 }
 #zxposBody #homeButton .listButtonsNav{margin:auto 0;}
+
+/* Quantity +/- after the barcode/search bar (flex order, markup untouched) */
+#zxposBody #scanbarcodecart{display:flex;flex-wrap:wrap;}
+#zxposBody #homeButton{order:1;}
+#zxposBody #barcode_input, #zxposBody #search_input{order:2;}
+#zxposBody #barcode_qty_input{order:3;}
+#zxposBody #navButtons{order:4;}
