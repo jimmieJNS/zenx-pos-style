@@ -284,3 +284,53 @@
   #zxposBody #barcode_input, #zxposBody #search_input{flex:1 1 260px !important;}
   #zxposBody #navButtons{margin-left:0;}
 }
+
+/* Confirm popups (logout / lock): jquery-confirm box is white by default,
+   so dark-mode light text was invisible on it. Use the zenX surface. */
+.jconfirm .jconfirm-bg{background:rgba(8,15,26,.62) !important;}
+.jconfirm .jconfirm-box{
+  background:var(--zx-surface) !important;color:var(--zx-text) !important;
+  border:1px solid var(--zx-border);border-radius:20px !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.45) !important;overflow:hidden;
+  padding:0 !important;
+}
+.jconfirm .jconfirm-box div.jconfirm-title-c{
+  background:linear-gradient(120deg,var(--zx-primary),var(--zx-accent)) !important;
+  color:#fff !important;padding:18px 24px !important;margin:0 !important;
+  font-size:20px !important;font-weight:900 !important;
+}
+.jconfirm .jconfirm-box div.jconfirm-title-c .jconfirm-title{color:#fff !important;}
+.jconfirm .jconfirm-box div.jconfirm-title-c .jconfirm-icon-c{color:#fff !important;}
+.jconfirm .jconfirm-box .jconfirm-content-pane{padding:24px 24px 8px !important;}
+.jconfirm .jconfirm-box div.jconfirm-content{
+  color:var(--zx-text) !important;font-size:17px !important;font-weight:600;
+  line-height:1.5;
+}
+.jconfirm .jconfirm-box div.jconfirm-content *{color:var(--zx-text) !important;}
+.jconfirm .jconfirm-box .jconfirm-buttons{
+  padding:16px 24px 22px !important;float:none !important;text-align:right;
+}
+.jconfirm .jconfirm-box .jconfirm-buttons button{
+  border-radius:999px !important;font-weight:900 !important;
+  padding:12px 28px !important;margin:0 0 0 12px !important;
+  text-transform:uppercase;letter-spacing:.03em;border:0 !important;
+  box-shadow:0 6px 18px rgba(15,35,60,.25);
+  transition:transform .12s ease,filter .12s ease;
+}
+.jconfirm .jconfirm-box .jconfirm-buttons button:hover{
+  filter:brightness(1.12);transform:translateY(-1px);
+}
+.jconfirm .jconfirm-box .jconfirm-buttons button.btn-blue,
+.jconfirm .jconfirm-box .jconfirm-buttons button.btn-primary{
+  background:linear-gradient(120deg,var(--zx-primary),var(--zx-accent)) !important;
+  color:#fff !important;
+}
+.jconfirm .jconfirm-box .jconfirm-buttons button.btn-red,
+.jconfirm .jconfirm-box .jconfirm-buttons button.btn-danger{
+  background:var(--zx-bad) !important;color:#fff !important;
+}
+.jconfirm .jconfirm-box .jconfirm-buttons button.btn-default{
+  background:var(--zx-surface2) !important;color:var(--zx-text) !important;
+  border:1.5px solid var(--zx-border) !important;box-shadow:none;
+}
+.jconfirm .jconfirm-box .jconfirm-closeIcon{color:#fff !important;opacity:.9;}

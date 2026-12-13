@@ -1,7 +1,7 @@
 # zenX POS Style
 
 CSS-only style overlay for POS register pages in Zen Cart: gradient header,
-rounded category/product tiles, modern cart and checkout modal, pill buttons,
+rounded category/product tiles, modern cart, checkout and confirm (logout/lock) modals, pill buttons,
 bigger touch targets.
 
 - **No POS code is included or modified.** This plugin only restyles the
