@@ -246,4 +246,5 @@
 #zxposBody #homeButton{order:1;}
 #zxposBody #barcode_input, #zxposBody #search_input{order:2;}
 #zxposBody #barcode_qty_input{order:3;}
-#zxposBody #navButtons{order:4;}
+#zxposBody #scanbarcodecart > .uploadList{order:4;align-self:center;}
+#zxposBody #navButtons{order:5;}
