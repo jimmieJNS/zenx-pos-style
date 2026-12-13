@@ -215,3 +215,28 @@
 #zxposBody #homeButton .listButtonsNav i{color:#fff !important;opacity:1 !important;}
 /* Cart total amount readable in dark mode too */
 #zxposBody .bc_total_amount{color:var(--zx-accent) !important;}
+
+/* Upload CSV + barcode/search toggle: same bright white-on-gradient pills */
+#zxposBody .uploadList, #zxposBody .searchSwitch{
+  display:inline-flex !important;align-items:center;justify-content:center;
+  background:linear-gradient(120deg,var(--zx-primary),var(--zx-accent)) !important;
+  color:#fff !important;border:0 !important;border-radius:999px !important;
+  min-width:56px;min-height:48px;padding:10px 16px;margin:0 6px;
+  font-size:24px;line-height:1;cursor:pointer;vertical-align:middle;
+  box-shadow:0 6px 18px rgba(15,35,60,.28);opacity:1 !important;
+  transition:transform .12s ease,filter .12s ease;
+}
+#zxposBody .uploadList:hover, #zxposBody .searchSwitch:hover{
+  filter:brightness(1.18);transform:translateY(-1px);
+}
+#zxposBody .uploadList i, #zxposBody .searchSwitch i{
+  color:#fff !important;opacity:1 !important;font-size:24px;line-height:1;
+  text-shadow:0 1px 3px rgba(0,0,0,.35);
+}
+/* Home/house button centered vertically in the barcode row */
+#zxposBody #scanbarcodecart{align-items:center;}
+#zxposBody #homeButton{
+  display:flex !important;align-items:center;justify-content:center;
+  align-self:stretch;
+}
+#zxposBody #homeButton .listButtonsNav{margin:auto 0;}

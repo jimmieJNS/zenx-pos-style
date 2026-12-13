@@ -82,7 +82,7 @@ class zcObserverJnsPosStyle extends base
                 . '--zx-text:#e8eef6;--zx-muted:#9db2c8;--zx-border:#2c3d55;'
                 . '--zx-shadow:0 10px 28px rgba(0,0,0,.45);';
         }
-        $css = DIR_WS_CATALOG . 'zc_plugins/JnsPosStyle/v1.0.0/catalog/includes/templates/template_default/css/style_zenx_pos_20261212.css?v=20261212b';
+        $css = DIR_WS_CATALOG . 'zc_plugins/JnsPosStyle/v1.0.0/catalog/includes/templates/template_default/css/style_zenx_pos_20261212.css?v=20261212c';
         echo '<!-- zenX POS Style (CSS overlay) -->' . "\n";
         echo '<link rel="stylesheet" href="' . htmlspecialchars($css, ENT_QUOTES, 'UTF-8') . '">' . "\n";
         echo '<style id="zenx-pos-vars">:root{' . $vars . '}</style>' . "\n";

@@ -20,4 +20,4 @@ See INSTRUCTIONS.md for install steps.
 
 GNU General Public License v2.0. See LICENSE.
 
-Top toolbar icons (home, held carts, customer, lock) are bright white-on-gradient pills so they are easy to see in light and dark mode.
+Top toolbar icons (home, held carts, customer, lock), the Upload CSV button, and the barcode/search toggle are bright white-on-gradient pills so they are easy to see in light and dark mode. The home button is centered vertically in the barcode row.
