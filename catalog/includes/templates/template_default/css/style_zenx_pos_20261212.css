@@ -248,3 +248,39 @@
 #zxposBody #barcode_qty_input{order:3;}
 #zxposBody #scanbarcodecart > .uploadList{order:4;align-self:center;}
 #zxposBody #navButtons{order:5;}
+
+/* One-row toolbar: home, barcode/search, qty, Upload CSV, nav right.
+   Bootstrap .row > * defaults to width:100%, which stretched the moved
+   Upload CSV span full-width and wrapped qty/nav to a second row. */
+#zxposBody #scanbarcodecart{
+  display:flex !important;flex-wrap:nowrap !important;align-items:center;
+  gap:10px;margin:0;
+}
+#zxposBody #scanbarcodecart > *{width:auto !important;max-width:none;flex-shrink:0;}
+#zxposBody #homeButton{order:1;flex:0 0 auto !important;padding:0;}
+#zxposBody #barcode_input, #zxposBody #search_input{
+  order:2;flex:1 1 auto !important;min-width:0;padding:0;
+  align-items:center;gap:10px;
+}
+#zxposBody #barcode_input{display:flex;}
+#zxposBody #search_input:not([style*="display: none"]){display:flex;}
+#zxposBody #barcode_input input[type="text"],
+#zxposBody #search_input input[type="text"]{
+  flex:1 1 auto;min-width:0;width:auto !important;max-width:none !important;
+}
+#zxposBody #barcode_qty_input{
+  order:3;flex:0 0 auto !important;display:flex;align-items:center;gap:6px;padding:0;
+}
+#zxposBody #barcode_qty_input #product_qty{width:64px !important;text-align:center;}
+#zxposBody #scanbarcodecart > .uploadList{
+  order:4;flex:0 0 56px !important;width:56px !important;max-width:56px;
+  margin:0;align-self:center;
+}
+#zxposBody #navButtons{order:5;flex:0 0 auto !important;margin-left:auto;padding:0;}
+#zxposBody #navButtons ul{display:flex !important;flex-wrap:nowrap;align-items:center;gap:10px;}
+#zxposBody #navButtons li{margin:0 !important;float:none !important;}
+@media (max-width:991px){
+  #zxposBody #scanbarcodecart{flex-wrap:wrap !important;}
+  #zxposBody #barcode_input, #zxposBody #search_input{flex:1 1 260px !important;}
+  #zxposBody #navButtons{margin-left:0;}
+}
