@@ -19,3 +19,5 @@ See INSTRUCTIONS.md for install steps.
 ## License
 
 GNU General Public License v2.0. See LICENSE.
+
+Top toolbar icons (home, held carts, customer, lock) are bright white-on-gradient pills so they are easy to see in light and dark mode.
