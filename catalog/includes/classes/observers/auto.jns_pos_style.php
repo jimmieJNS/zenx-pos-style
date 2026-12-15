@@ -29,8 +29,13 @@ class zcObserverJnsPosStyle extends base
         try {
             $staff = trim((string)($_SESSION['POSstaff'] ?? ''));
             $table = DB_PREFIX . 'jns_admin_skin_prefs';
-            $exists = $db->Execute("SHOW TABLES LIKE '" . zen_db_input($table) . "'");
+            $exists = $db->Execute("SHOW TABLES LIKE '" . str_replace('_', '\\_', $table) . "'");
+            $cols = [];
             if (!$exists->EOF) {
+                $cq = $db->Execute("SHOW COLUMNS FROM " . $table);
+                while (!$cq->EOF) { $cols[] = $cq->fields['Field']; $cq->MoveNext(); }
+            }
+            if (!$exists->EOF && array_diff(['admin_id','primary_color','accent_color','mode','enabled'], $cols) === []) {
                 $adminId = 0;
                 if ($staff !== '') {
                     $q = $db->Execute("SELECT admin_id FROM " . TABLE_ADMIN .
