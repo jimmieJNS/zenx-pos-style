@@ -7,7 +7,7 @@
  * CSS only - no POS code is included or modified.
  * @license GNU General Public License v2.0
  */
-class zcObserverJnsPosStyle extends base
+class zcObserverZenxPosStyle extends base
 {
     public function __construct()
     {
@@ -28,14 +28,15 @@ class zcObserverJnsPosStyle extends base
         $mode = 'light';
         try {
             $staff = trim((string)($_SESSION['POSstaff'] ?? ''));
-            $table = DB_PREFIX . 'jns_admin_skin_prefs';
-            $exists = $db->Execute("SHOW TABLES LIKE '" . str_replace('_', '\\_', $table) . "'");
-            $cols = [];
-            if (!$exists->EOF) {
-                $cq = $db->Execute("SHOW COLUMNS FROM " . $table);
-                while (!$cq->EOF) { $cols[] = $cq->fields['Field']; $cq->MoveNext(); }
+            // Dual-read the zenX Admin prefs table under its current
+            // or pre-rename name (prefixed or not).
+            $table = null;
+            foreach (array_unique([DB_PREFIX . 'zenx_admin_skin_prefs', 'zenx_admin_skin_prefs',
+                                   DB_PREFIX . 'jns_admin_skin_prefs', 'jns_admin_skin_prefs']) as $candidate) {
+                $exists = $db->Execute("SHOW TABLES LIKE '" . zen_db_input($candidate) . "'");
+                if (!$exists->EOF) { $table = $candidate; break; }
             }
-            if (!$exists->EOF && array_diff(['admin_id','primary_color','accent_color','mode','enabled'], $cols) === []) {
+            if ($table !== null) {
                 $adminId = 0;
                 if ($staff !== '') {
                     $q = $db->Execute("SELECT admin_id FROM " . TABLE_ADMIN .
@@ -60,7 +61,7 @@ class zcObserverJnsPosStyle extends base
             }
         } catch (Throwable $e) {
         }
-        $override = defined('JNS_POS_STYLE_MODE') ? JNS_POS_STYLE_MODE : 'auto';
+        $override = defined('ZENX_POS_STYLE_MODE') ? ZENX_POS_STYLE_MODE : 'auto';
         if ($override === 'light' || $override === 'dark') {
             $mode = $override;
         }
@@ -73,7 +74,7 @@ class zcObserverJnsPosStyle extends base
         if ($page !== 'zxpos') {
             return;
         }
-        if (defined('JNS_POS_STYLE_ENABLED') && JNS_POS_STYLE_ENABLED !== '1') {
+        if (defined('ZENX_POS_STYLE_ENABLED') && ZENX_POS_STYLE_ENABLED !== '1') {
             return;
         }
         $prefs = $this->prefs();
@@ -87,7 +88,7 @@ class zcObserverJnsPosStyle extends base
                 . '--zx-text:#e8eef6;--zx-muted:#9db2c8;--zx-border:#2c3d55;'
                 . '--zx-shadow:0 10px 28px rgba(0,0,0,.45);';
         }
-        $css = DIR_WS_CATALOG . 'zc_plugins/JnsPosStyle/v1.0.0/catalog/includes/templates/template_default/css/style_zenx_pos_20261212.css?v=20261212g';
+        $css = DIR_WS_CATALOG . 'zc_plugins/ZenxPosStyle/v1.0.1/catalog/includes/templates/template_default/css/zenx_pos_style.css?v=20261217';
         echo '<!-- zenX POS Style (CSS overlay) -->' . "\n";
         echo '<link rel="stylesheet" href="' . htmlspecialchars($css, ENT_QUOTES, 'UTF-8') . '">' . "\n";
         echo '<style id="zenx-pos-vars">:root{' . $vars . '}</style>' . "\n";
