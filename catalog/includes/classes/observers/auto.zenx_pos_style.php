@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 /**
  * zenX POS Style observer: on POS register pages only, injects the
  * overlay stylesheet plus color variables. Colors and light/dark mode
@@ -88,7 +89,7 @@ class zcObserverZenxPosStyle extends base
                 . '--zx-text:#e8eef6;--zx-muted:#9db2c8;--zx-border:#2c3d55;'
                 . '--zx-shadow:0 10px 28px rgba(0,0,0,.45);';
         }
-        $css = DIR_WS_CATALOG . 'zc_plugins/ZenxPosStyle/v1.0.1/catalog/includes/templates/template_default/css/zenx_pos_style.css?v=20261217';
+        $css = DIR_WS_CATALOG . 'zc_plugins/ZenxPosStyle/v1.0.2/catalog/includes/templates/template_default/css/zenx_pos_style.css?v=20261217';
         echo '<!-- zenX POS Style (CSS overlay) -->' . "\n";
         echo '<link rel="stylesheet" href="' . htmlspecialchars($css, ENT_QUOTES, 'UTF-8') . '">' . "\n";
         echo '<style id="zenx-pos-vars">:root{' . $vars . '}</style>' . "\n";

@@ -18,7 +18,7 @@ See INSTRUCTIONS.md for install steps.
 
 ## Upgrading from v1.0.0 or earlier (plugin renamed in v1.0.1)
 
-v1.0.1 ships under the new plugin folder `ZenxPosStyle` (earlier releases used a different folder name). Upload `zc_plugins/ZenxPosStyle/v1.0.1/`, then install it in Admin > Modules > Plugin Manager. The installer migrates the old registration automatically: the old plugin entry and admin page are removed, admin-profile access moves to the new zenX POS Style page, and stored setting helpers are rewritten to the new names. Configuration keys, tables, settings and data are unchanged, so no setup is lost. The stored configuration keys are unchanged, so your enabled/mode choices carry over. After the new version shows as installed and enabled, delete the old plugin folder from `zc_plugins/`.
+v1.0.1 ships under the new plugin folder `ZenxPosStyle` (earlier releases used a different folder name). Upload `zc_plugins/ZenxPosStyle/v1.0.2/`, then install it in Admin > Modules > Plugin Manager. The installer migrates the old registration automatically: the old plugin entry and admin page are removed, admin-profile access moves to the new zenX POS Style page, and stored setting helpers are rewritten to the new names. Configuration keys, tables, settings and data are unchanged, so no setup is lost. The stored configuration keys are unchanged, so your enabled/mode choices carry over. After the new version shows as installed and enabled, delete the old plugin folder from `zc_plugins/`.
 
 ## License
 
@@ -32,3 +32,9 @@ zenX POS Style only restyles its pages. All POS functionality and
 credit remain with its author.
 
 Requires Zen Cart 2.2.0-2.2.2.
+
+
+## v1.0.2 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.
+- Uninstall now removes the plugin's Configuration section once its settings are deleted (a shared section is kept while another plugin still uses it), so no empty section is left behind.

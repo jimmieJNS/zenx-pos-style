@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 /** zenX POS Style catalog constants. GPL v2.0 */
 if (!defined('FILENAME_ZENX_POS_STYLE')) define('FILENAME_ZENX_POS_STYLE', 'zenx_pos_style');
 // Preserved configuration keys (see installer): zenx_ aliases.
